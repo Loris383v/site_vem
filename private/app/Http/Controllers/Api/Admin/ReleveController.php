@@ -10,7 +10,9 @@ class ReleveController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Releve::with(['foreuse.site', 'user', 'mesures.capteur.typeCapteur']);
+        $query = Releve::with(['foreuse.site', 'user', 'mesures.capteur.typeCapteur'])
+            ->orderBy('date_releve', 'desc')
+            ->orderBy('id', 'desc');
 
         if ($request->filled('date')) {
             $query->whereDate('date_releve', $request->date);

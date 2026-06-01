@@ -8,6 +8,15 @@ class Releve extends Model
 {
     protected $fillable = ['date_releve', 'profondeur', 'observations', 'anomalies', 'foreuse_id', 'user_id'];
 
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::deleting(function ($releve) {
+            $releve->mesures()->delete();
+        });
+    }
+
     public function foreuse()
     {
         return $this->belongsTo(Foreuse::class);

@@ -13,7 +13,7 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::middleware(['auth:sanctum'])->prefix('admin')->name('api.admin.')->group(function () {
-    Route::apiResource('releves', ReleveController::class);
+    Route::apiResource('releves', ReleveController::class)->parameters(['releves' => 'releve']);
     Route::apiResource('mouvements', MouvementController::class);
     Route::apiResource('materiels', MaterielController::class);
     Route::apiResource('commandes', CommandeController::class);
